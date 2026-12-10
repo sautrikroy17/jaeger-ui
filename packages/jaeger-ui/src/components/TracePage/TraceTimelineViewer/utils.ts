@@ -29,6 +29,9 @@ export function createViewedBoundsFunc(viewRange: {
   const viewMin = min + viewStart * duration;
   const viewMax = max - (1 - viewEnd) * duration;
   const viewWindow = viewMax - viewMin;
+  if (viewWindow <= 0) {
+    return () => ({ start: 0, end: 0 });
+  }
 
   /**
    * View bounds function

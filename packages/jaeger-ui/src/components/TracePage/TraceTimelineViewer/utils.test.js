@@ -42,6 +42,15 @@ describe('TraceTimelineViewer/utils', () => {
       expect(start).toBe(0.25);
       expect(end).toBe(0.75);
     });
+
+    it('returns finite zero bounds for zero-duration traces and collapsed view windows', () => {
+      const zeroDuration = createViewedBoundsFunc({ min: 1000, max: 1000, viewStart: 0, viewEnd: 1 });
+      expect(zeroDuration(1000, 1000)).toEqual({ start: 0, end: 0 });
+      expect(zeroDuration(1005, 1005)).toEqual({ start: 0, end: 0 });
+
+      const collapsedView = createViewedBoundsFunc({ min: 100, max: 200, viewStart: 0.5, viewEnd: 0.5 });
+      expect(collapsedView(100, 200)).toEqual({ start: 0, end: 0 });
+    });
   });
 
   describe('isErrorSpan()', () => {
